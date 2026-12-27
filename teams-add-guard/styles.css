@@ -1,0 +1,443 @@
+#teams-guard-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  background: rgba(15, 23, 42, 0.58) !important;
+  backdrop-filter: blur(3px) !important;
+  z-index: 2147483647 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft JhengHei", "Microsoft YaHei", sans-serif !important;
+  user-select: none !important;
+}
+
+#teams-guard-modal {
+  background: #ffffff !important;
+  color: #18181b !important;
+  width: 430px !important;
+  max-width: 92vw !important;
+  border-radius: 14px !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35) !important;
+  padding: 20px 22px !important;
+  box-sizing: border-box !important;
+  border-top: 5px solid #d93025 !important;
+  animation: teamsGuardPop 0.14s ease-out !important;
+}
+
+@keyframes teamsGuardPop {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+#teams-guard-badge-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-bottom: 12px !important;
+  gap: 8px !important;
+}
+
+#teams-guard-title {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: #d93025 !important;
+}
+
+#teams-guard-layer-tag {
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  padding: 2px 8px !important;
+  border-radius: 999px !important;
+  background: #fef2f2 !important;
+  color: #b91c1c !important;
+  border: 1px solid #fecaca !important;
+  white-space: nowrap !important;
+}
+
+#teams-guard-user {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  background: #f8fafc !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 10px !important;
+  padding: 12px 14px !important;
+  margin-bottom: 12px !important;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+#teams-guard-user.tg-clickable {
+  cursor: pointer !important;
+}
+
+#teams-guard-user.tg-clickable:hover {
+  background: #eff6ff !important;
+  border-color: #60a5fa !important;
+  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.12) !important;
+}
+
+#teams-guard-avatar {
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 50% !important;
+  background: #e2e8f0 !important;
+  color: #334155 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  flex-shrink: 0 !important;
+  overflow: hidden !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14) !important;
+}
+
+#teams-guard-avatar img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+#teams-guard-user-text {
+  min-width: 0 !important;
+  flex: 1 !important;
+}
+
+#teams-guard-name-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-wrap: wrap !important;
+}
+
+#teams-guard-name {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  word-break: break-all !important;
+  line-height: 1.35 !important;
+}
+
+#teams-guard-user.tg-clickable:hover #teams-guard-name {
+  color: #1d4ed8 !important;
+  text-decoration: underline !important;
+}
+
+#teams-guard-chat-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  margin-top: 6px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #1d4ed8 !important;
+  background: #dbeafe !important;
+  padding: 4px 10px !important;
+  border-radius: 6px !important;
+  border: 1px solid #bfdbfe !important;
+}
+
+#teams-guard-sub {
+  font-size: 12px !important;
+  color: #475569 !important;
+  margin-top: 3px !important;
+  word-break: break-all !important;
+}
+
+#teams-guard-recent {
+  font-size: 12px !important;
+  color: #0f766e !important;
+  background: #f0fdfa !important;
+  border: 1px solid #99f6e4 !important;
+  border-radius: 8px !important;
+  padding: 8px 11px !important;
+  margin-bottom: 12px !important;
+  line-height: 1.45 !important;
+  word-break: break-word !important;
+}
+
+#teams-guard-group {
+  font-size: 13px !important;
+  color: #475569 !important;
+  margin-bottom: 16px !important;
+  line-height: 1.55 !important;
+  background: #fffbeb !important;
+  border: 1px solid #fde68a !important;
+  border-radius: 8px !important;
+  padding: 10px 12px !important;
+}
+
+#teams-guard-group strong {
+  color: #0f172a !important;
+}
+
+#teams-guard-actions {
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 10px !important;
+}
+
+#teams-guard-actions button {
+  padding: 9px 18px !important;
+  border-radius: 8px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  border: none !important;
+  transition: background 0.15s ease, opacity 0.15s ease !important;
+}
+
+#teams-guard-cancel {
+  background: #e2e8f0 !important;
+  color: #1e293b !important;
+}
+
+#teams-guard-cancel:hover {
+  background: #cbd5e1 !important;
+}
+
+#teams-guard-confirm {
+  background: #d93025 !important;
+  color: #ffffff !important;
+  min-width: 118px !important;
+}
+
+#teams-guard-confirm:hover:not(:disabled) {
+  background: #b91c1c !important;
+}
+
+#teams-guard-confirm:disabled {
+  background: #fca5a5 !important;
+  color: #7f1d1d !important;
+  cursor: not-allowed !important;
+}
+
+#teams-guard-hint-pill {
+  position: fixed !important;
+  z-index: 2147483645 !important;
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35) !important;
+  pointer-events: none !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif !important;
+  white-space: nowrap !important;
+}
+
+/* Verification Bar inside Tab B */
+#teams-guard-verify-bar {
+  position: fixed !important;
+  top: 10px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 2147483646 !important;
+  background: #0f172a !important;
+  color: #f8fafc !important;
+  border: 1px solid #334155 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38) !important;
+  padding: 10px 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  max-width: 94vw !important;
+  flex-wrap: wrap !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif !important;
+}
+
+#teams-guard-verify-bar .tgv-info {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+}
+
+#teams-guard-verify-bar .tgv-avatar {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  background: #334155 !important;
+  color: #ffffff !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+}
+
+#teams-guard-verify-bar .tgv-avatar img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+#teams-guard-verify-bar .tgv-title {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+}
+
+#teams-guard-verify-bar .tgv-status {
+  font-size: 12px !important;
+  color: #93c5fd !important;
+  margin-top: 2px !important;
+}
+
+#teams-guard-verify-bar .tgv-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+
+#teams-guard-verify-bar button {
+  padding: 6px 12px !important;
+  border-radius: 7px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  border: none !important;
+  white-space: nowrap !important;
+}
+
+#teams-guard-verify-bar .tgv-btn-return {
+  background: #16a34a !important;
+  color: #ffffff !important;
+}
+
+#teams-guard-verify-bar .tgv-btn-return:hover {
+  background: #15803d !important;
+}
+
+#teams-guard-verify-bar .tgv-btn-ghost {
+  background: #334155 !important;
+  color: #e2e8f0 !important;
+}
+
+#teams-guard-verify-bar .tgv-btn-ghost:hover {
+  background: #475569 !important;
+}
+
+#teams-guard-inspect-banner {
+  position: fixed !important;
+  top: 12px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 2147483646 !important;
+  background: #1d4ed8 !important;
+  color: #ffffff !important;
+  padding: 10px 16px !important;
+  border-radius: 10px !important;
+  box-shadow: 0 10px 30px rgba(29, 78, 216, 0.4) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif !important;
+}
+
+#teams-guard-inspect-banner button {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: 6px !important;
+  padding: 4px 10px !important;
+  font-size: 12px !important;
+  cursor: pointer !important;
+}
+
+#teams-guard-inspect-pre {
+  background: #0f172a !important;
+  color: #e2e8f0 !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+  font-size: 11px !important;
+  padding: 10px !important;
+  border-radius: 8px !important;
+  max-height: 260px !important;
+  overflow: auto !important;
+  white-space: pre-wrap !important;
+  word-break: break-all !important;
+  margin-bottom: 14px !important;
+  user-select: text !important;
+}
+
+#teams-guard-toast {
+  position: fixed !important;
+  bottom: 24px !important;
+  right: 24px !important;
+  z-index: 2147483647 !important;
+  background: #18181b !important;
+  color: #ffffff !important;
+  padding: 10px 16px !important;
+  border-radius: 8px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif !important;
+}
+
+#teams-guard-modal {
+  width: 466px !important;
+  max-height: 92vh !important;
+  overflow-y: auto !important;
+  overflow-wrap: anywhere !important;
+  text-align: left !important;
+  line-height: 1.5 !important;
+  font-size: 14px !important;
+  color-scheme: light;
+}
+#teams-guard-modal .tg-warning {
+  background: #fff1f2;
+  border-radius: 7px;
+  padding: 9px 11px;
+  font-size: 13px;
+  color: #9f1239;
+  margin-bottom: 12px;
+}
+#teams-guard-modal #teams-guard-user {
+  width: 100% !important;
+  text-align: left !important;
+  font: inherit !important;
+  color: inherit !important;
+  white-space: normal !important;
+  box-sizing: border-box !important;
+  height: auto !important;
+  overflow-wrap: anywhere !important;
+}
+#teams-guard-modal #teams-guard-avatar {width: 68px !important; height: 68px !important;}
+#teams-guard-avatar canvas {width: 100%; height: 100%;}
+#teams-guard-modal #teams-guard-name {display: block; font-size: 20px !important;}
+#teams-guard-modal #teams-guard-sub {display: block; white-space: pre-line !important; font-size: 13px !important; line-height: 1.55;}
+#teams-guard-modal #teams-guard-group strong {font-size: 16px; overflow-wrap: anywhere;}
+#teams-guard-modal #teams-guard-chat-pill {background: #1d4ed8 !important; color: white !important; padding: 7px 11px !important;}
+#teams-guard-modal button:focus-visible,#teams-guard-verify-bar button:focus-visible {outline: 3px solid #60a5fa !important; outline-offset: 2px;}
+#teams-guard-modal #teams-guard-actions {flex-wrap: wrap;}
+#teams-guard-modal #teams-guard-actions button {white-space: nowrap; min-height: 40px; font-family: inherit;}
+#teams-guard-verify-bar {width: max-content; box-sizing: border-box; overflow-wrap: anywhere; top: auto !important; bottom: 16px !important;}
+#teams-guard-verify-bar .tgv-info {max-width: min(480px,84vw);}
+#teams-guard-toast {max-width: min(390px,85vw); overflow-wrap: anywhere;}
+@media (max-width: 400px) {
+  #teams-guard-modal #teams-guard-actions button {width: 100%;}
+  #teams-guard-modal #teams-guard-avatar {width: 40px !important; height: 40px !important;}
+}
+@media (prefers-reduced-motion: reduce) {
+  #teams-guard-overlay #teams-guard-modal {animation: none !important;}
+}
+
+#teams-guard-modal .tg-verify-status {font-size:12px;color:#475569;line-height:1.5;margin:-4px 0 10px;}
+#teams-guard-modal .tg-verify-status:empty {display:none;}
+#teams-guard-modal #teams-guard-user.tg-clickable {cursor:pointer !important;pointer-events:auto !important;}
+#teams-guard-modal #teams-guard-user:disabled {cursor:wait !important;opacity:.7;}
+#teams-guard-overlay[popover] {
+  margin: 0 !important; padding: 0 !important; border: 0 !important;
+  width: 100vw !important; height: 100vh !important; max-width: none !important; max-height: none !important;
+  overflow: auto !important; box-sizing: border-box !important; pointer-events: auto !important;
+}
