@@ -1,0 +1,68 @@
+name: Build and Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: teams-add-guard-release
+  cancel-in-progress: false
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Validate extension
+        run: |
+          node -e '
+            const m = require("./teams-add-guard/manifest.json");
+            if (m.name !== "teams-add-guard" ||
+                m.version !== "1.0.0" ||
+                m.manifest_version !== 3) {
+              process.exit(1);
+            }
+          '
+          find teams-add-guard -name '*.js' -exec node --check {} \;
+
+      - name: Run tests
+        run: |
+          node --test tests/regression.cjs tests/entry-a.cjs tests/entry-b.cjs
+
+      - name: Build extension ZIP
+        run: |
+          mkdir -p dist
+          zip -r dist/teams-add-guard-v1.0.0.zip teams-add-guard \
+            -x '*/.DS_Store' '*/.git/*'
+          cd dist
+          sha256sum teams-add-guard-v1.0.0.zip \
+            > teams-add-guard-v1.0.0.zip.sha256
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git tag -f v1.0.0 "$GITHUB_SHA"
+          git push origin refs/tags/v1.0.0 --force
+
+          if ! gh release view v1.0.0 >/dev/null 2>&1; then
+            gh release create v1.0.0 \
+              --verify-tag \
+              --title "teams-add-guard v1.0.0" \
+              --notes-file RELEASE-NOTES.md
+          fi
+
+          gh release upload v1.0.0 \
+            dist/teams-add-guard-v1.0.0.zip \
+            dist/teams-add-guard-v1.0.0.zip.sha256 \
+            --clobber
